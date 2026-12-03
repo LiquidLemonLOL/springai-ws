@@ -40,14 +40,18 @@ public class Redactor {
             return text;
         }
 
-        String res = text;
+        // clears all longer spacing, trim and empty lines
+        String res = text.
+                replaceAll("[ \\t\\u00A0]+", " ").
+                replaceAll("(?m)^ | $", "").
+                replaceAll("\n{3,}", "\n\n");
 
         // email before phone number => digits in email not caught as number
         res = ADDRESS.matcher(res).replaceAll("$1" + Matcher.quoteReplacement(REDACT_TEXT));
         res = EMAIL.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));
         res = LINKEDIN.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));
         res = PERS_NUMBER.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));
-        res = PHONE_NUMBER.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));
+        res = PHONE_NUMBER.matcher(res).replaceAll(m -> isProbablyPhone(m.group()) ? Matcher.quoteReplacement(REDACT_TEXT) : Matcher.quoteReplacement(m.group()));
         res = SE_STREET.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));
         res = EN_STREET.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));
         res = SE_POSTAL_NUMBER.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));

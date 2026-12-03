@@ -28,7 +28,7 @@ public class PdfExtractor {
         }
 
         // check content
-        if (bytes.length != PDF_IDENT.length || !Arrays.equals(copyOf(bytes, PDF_IDENT.length), PDF_IDENT))  {
+        if (bytes.length < PDF_IDENT.length || !Arrays.equals(copyOf(bytes, PDF_IDENT.length), PDF_IDENT))  {
             throw new InvalidDocumentException(fieldName + " is not a valid PDF file.");
         }
 
