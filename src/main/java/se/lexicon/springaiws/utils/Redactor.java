@@ -51,6 +51,7 @@ public class Redactor {
         res = EMAIL.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));
         res = LINKEDIN.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));
         res = PERS_NUMBER.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));
+        // extra check to not catch numbers not connected to phone number
         res = PHONE_NUMBER.matcher(res).replaceAll(m -> isProbablyPhone(m.group()) ? Matcher.quoteReplacement(REDACT_TEXT) : Matcher.quoteReplacement(m.group()));
         res = SE_STREET.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));
         res = EN_STREET.matcher(res).replaceAll(Matcher.quoteReplacement(REDACT_TEXT));

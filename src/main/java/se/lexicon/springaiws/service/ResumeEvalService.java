@@ -28,11 +28,13 @@ public class ResumeEvalService {
                 Personal details have been replaced with [REDACTED]
                 for privacy concerns, ignore these and do not mention nor
                 penalize any missing contact details.""")
+                // advisor to log given output to check if redaction is done successfully
                 .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
     }
 
 
+    // redacts any personal info from input, log + returns AI call based on fields in ResumeEval, JSON format
     public ResumeEval eval(EvalRequest evalRequest) {
         String resume = redactor.redact(evalRequest.resume());
         String jobDesc = redactor.redact(evalRequest.jobDescription());

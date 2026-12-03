@@ -34,6 +34,7 @@ public class ResumeEvalController {
         return resumeEvalService.eval(evalRequest);
     }
 
+    // combined endpoint, can use both PDF and text input
     @PostMapping(
             path = "/upload",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE,
@@ -45,11 +46,14 @@ public class ResumeEvalController {
             @RequestPart(value = "jobDescFile", required = false) MultipartFile jobDescFile,
             @RequestParam(value = "jobDescText", required = false) String jobDescText
             ) {
+        // resolves what type of input has been used + error checks
         String resume = resolveInput("resume", resumeFile, resumeText);
         String jobDesc = resolveInput("jobDesc", jobDescFile, jobDescText);
 
+        //creates evaluation request based on the input
         EvalRequest request = new EvalRequest(resume, jobDesc);
 
+        // imported validation check
         var violations = validator.validate(request);
 
         if (!violations.isEmpty()) {
@@ -64,6 +68,7 @@ public class ResumeEvalController {
         boolean hasFile = file != null && !file.isEmpty();
         boolean hasText = text != null && !text.isBlank();
 
+        // upload should not have both file + text, either or
         if (hasFile && hasText) {
             throw new InvalidDocumentException("Provide either " + name +  " as PDF file or text, not both.");
         }

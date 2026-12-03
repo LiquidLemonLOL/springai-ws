@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.stream.Collectors;
 
+// simple exception handler, HTTP status assigned to custom exceptions + setting properties for built-in
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
